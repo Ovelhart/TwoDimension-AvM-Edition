@@ -34,14 +34,12 @@ public class BlockRendererMixin {
             return;
         }
 
-        // Faces chapadas: so a face voltada para a camera (-Z) e desenhada. Topo, base, lados e
-        // fundo dos blocos somem. Quads diagonais (flores, grama alta) continuam.
-        if (TwoDimensionalReloadedClient.CONFIG.flatFrontFaces) {
-            ModelQuadFacing face = quad.normalFace();
-            if (face != ModelQuadFacing.NEG_Z && face != ModelQuadFacing.UNASSIGNED) {
-                ci.cancel();
-            }
-        }
+        // Nota: aqui havia um corte de todas as faces que nao fossem a frontal (-Z) ("faces
+        // chapadas"). Isso causava os "espacos invisiveis": o Sodium ja tinha escondido a frente
+        // dos blocos de tras por causa do bloco da frente, e ao remover o topo/lados do bloco
+        // da frente sobrava um buraco por onde se via o ceu. Agora todas as faces visiveis sao
+        // desenhadas; o efeito "chapado" vem so da lente (FOV baixo) e do sombreamento
+        // uniforme da frente (ver styleQuad).
     }
 
     /**

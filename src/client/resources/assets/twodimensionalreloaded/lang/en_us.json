@@ -15,9 +15,9 @@
     "config.twodimensionalreloaded.lens_fov.tooltip": "Lower looks flatter. 15 is the flattest, 70 is normal perspective.",
     "config.twodimensionalreloaded.view_height": "Visible height (blocks)",
     "config.twodimensionalreloaded.background_strength": "Background shading (%)",
-    "config.twodimensionalreloaded.flat_faces": "Flat front faces (front only)",
+    "config.twodimensionalreloaded.flat_faces": "Flat front shading",
     "config.twodimensionalreloaded.depth_fog": "Depth haze",
     "config.twodimensionalreloaded.parallax": "2D parallax (%)",
-    "config.twodimensionalreloaded.parallax.tooltip": "Background layers slide against the playable layer as you move the mouse. 0 turns it off.",
+    "config.twodimensionalreloaded.parallax.tooltip": "Background layers slide against the playable layer as you move the mouse (Dynamic camera only). 0 turns it off.",
     "config.twodimensionalreloaded.lock_mob_facing": "Mobs face left/right only"
 }

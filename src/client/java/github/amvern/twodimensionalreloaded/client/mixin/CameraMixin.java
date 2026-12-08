@@ -57,11 +57,28 @@ public abstract class CameraMixin {
         Vec3 pos = entity.getEyePosition(partialTicks);
         this.setPosition(pos.x, pos.y, pos.z);
 
+        float distance = TwoDimensionalReloadedClient.CONFIG.cameraDistance();
+
+        // Modo ESTAVEL: a camera fica parada olhando reto para o jogador, sem rotacao de
+        // parallax e sem deslocamento pelo mouse. (Antes so o deslocamento era desligado, e a
+        // rotacao de parallax continuava seguindo o mouse, entao parecia o modo dinamico.)
+        if (TwoDimensionalReloadedClient.CONFIG.cameraMode == ClientConfig.CameraMode.STABLE) {
+            // zera o estado para que, ao voltar ao dinamico, a camera nao "pule"
+            twoDimensional$parallaxX = 0;
+            twoDimensional$parallaxY = 0;
+            twoDimensional$xMouseOffset = 0;
+            twoDimensional$yMouseOffset = 0;
+
+            this.setRotation(0f, 0f);
+            this.move(-distance, 0, 0);
+            ci.cancel();
+            return;
+        }
+
         MouseNormalizedGetter mouse = (MouseNormalizedGetter) Minecraft.getInstance().mouseHandler;
 
         // Parallax 2D: a camera orbita um pouco em volta do jogador conforme o mouse. A camada
         // jogavel fica parada na tela e as camadas de fundo deslizam, como recortes de papel.
-        // As faces laterais nao sao desenhadas (faces chapadas), entao nao aparece perspectiva 3D.
         float parallax = TwoDimensionalReloadedClient.CONFIG.parallax / 100f;
         double px = Mth.clamp(mouse.twoDimensional$getNormalizedX(), -1, 1);
         double py = Mth.clamp(mouse.twoDimensional$getNormalizedY(), -1, 1);
@@ -79,13 +96,7 @@ public abstract class CameraMixin {
         twoDimensional$xMouseOffset = Mth.lerp(delta, twoDimensional$xMouseOffset, mouse.twoDimensional$getNormalizedX() * mouseOffsetScale);
         twoDimensional$yMouseOffset = Mth.lerp(delta, twoDimensional$yMouseOffset, mouse.twoDimensional$getNormalizedY() * mouseOffsetScale);
 
-        float distance = TwoDimensionalReloadedClient.CONFIG.cameraDistance();
-
-        if(TwoDimensionalReloadedClient.CONFIG.cameraMode.equals(ClientConfig.CameraMode.STABLE)) {
-            this.move(-distance, 0, 0);
-        } else {
-            this.move(-distance, (float) twoDimensional$yMouseOffset, (float) -twoDimensional$xMouseOffset);
-        }
+        this.move(-distance, (float) twoDimensional$yMouseOffset, (float) -twoDimensional$xMouseOffset);
 
         ci.cancel();
     }

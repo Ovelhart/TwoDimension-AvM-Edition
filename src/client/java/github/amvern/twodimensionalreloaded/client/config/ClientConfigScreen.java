@@ -20,7 +20,7 @@ public class ClientConfigScreen {
         ConfigCategory generalSettings = builder.getOrCreateCategory(Component.literal("General"));
         SubCategoryBuilder blockPlacementGuideOptions = entryBuilder.startSubCategory(Component.literal("Block Placement Guide Options"));
 
-        generalSettings.addEntry(entryBuilder.startTextDescription(Component.literal("Toggle whether camera follows mouse movement")).build());
+        generalSettings.addEntry(entryBuilder.startTextDescription(Component.literal("Stable: camera stays fixed. Dynamic: camera follows the mouse.")).build());
         generalSettings.addEntry(entryBuilder.startEnumSelector(Component.literal("Camera Mode"),
             ClientConfig.CameraMode.class, config.cameraMode)
             .setDefaultValue(ClientConfig.CameraMode.DYNAMIC)
