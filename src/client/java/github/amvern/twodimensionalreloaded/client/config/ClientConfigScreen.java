@@ -37,7 +37,7 @@ public class ClientConfigScreen {
             .setEnumNameProvider(v -> Component.translatable("config.twodimensionalreloaded.style." + v.name().toLowerCase(java.util.Locale.ROOT)))
             .setSaveConsumer(value -> config.visualStyle = value)
             .build());
-        visual.addEntry(entryBuilder.startIntSlider(Component.translatable("config.twodimensionalreloaded.lens_fov"), config.lensFov, 1, 70)
+        visual.addEntry(entryBuilder.startIntSlider(Component.translatable("config.twodimensionalreloaded.lens_fov"), config.lensFov, 15, 70)
             .setDefaultValue(15)
             .setTooltip(Component.translatable("config.twodimensionalreloaded.lens_fov.tooltip"))
             .setSaveConsumer(value -> config.lensFov = value)
