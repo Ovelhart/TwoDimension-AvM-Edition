@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "id": "twodimensionalreloaded",
+  "version": "${version}",
+  "name": "TwoDimension AvM Edition",
+  "description": "Turns Minecraft into a 2D side-scroller (TwoDimension AvM Edition, based on Two Dimensional: Reloaded)",
+  "authors": ["amvern"],
+  "contact": {
+    "homepage": "https://github.com/amvern/Two-Dimensional-Reloaded",
+    "sources": "https://github.com/amvern/Two-Dimensional-Reloaded",
+    "issues": "https://github.com/amvern/Two-Dimensional-Reloaded/issues"
+  },
+  "license": "MIT",
+  "icon": "assets/twodimensionalreloaded/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "client": [
+      "github.amvern.twodimensionalreloaded.client.TwoDimensionalReloadedClient"
+    ],
+    "main": [
+      "github.amvern.twodimensionalreloaded.TwoDimensionalReloaded"
+    ],
+    "modmenu": [
+      "github.amvern.twodimensionalreloaded.client.config.ModMenuImpl"
+    ]
+  },
+  "accessWidener": "twodimensionalreloaded.classtweaker",
+  "custom": {
+    "modmenu": {
+      "links": {
+        "modmenu.modrinth": "https://modrinth.com/mod/two-dimensional-reloaded",
+        "modmenu.curseforge": "https://www.curseforge.com/minecraft/mc-mods/two-dimensional-reloaded"
+      }
+    }
+  },
+  "mixins": [
+    "twodimensionalreloaded.mixins.json",
+    {
+      "config": "twodimensionalreloaded.client.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "fabric-api": ">=0.166.2",
+    "minecraft": "${minecraft_version}",
+    "sodium": ">=0.9.4",
+    "cloth-config": ">=26.3.158"
+  },
+  "recommends": {
+    "modmenu": "*"
+  },
+  "breaks": {
+    "entityculling": "*"
+  }
+}

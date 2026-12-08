@@ -1,0 +1,42 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "github.amvern.twodimensionalreloaded.client.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": [
+    "BlockLightEngineMixin",
+    "BlockStateBaseMixin",
+    "AtmosphericFogEnvironmentMixin",
+    "CameraMixin",
+    "ClientInputMixin",
+    "EntityMixin",
+    "HudMixin",
+    "LavaFogEnvironmentMixin",
+    "LevelChunkMixin",
+    "LivingEntityFacingMixin",
+    "ListenerMixin",
+    "LocalPlayerAccessor",
+    "LocalPlayerMixin",
+    "MouseHandlerMixin",
+    "MultiPlayerGameModeMixin",
+    "OptionsMixin",
+    "ParticleAccessor",
+    "ParticleEngineMixin",
+    "PowderedSnowFogEnvironmentMixin",
+    "SkyLightEngineMixin",
+    "TheEndPortalBlockEntityMixin",
+    "TheEndPortalRendererMixin",
+    "sodium.AbstractBlockRenderContextAccessor",
+    "sodium.AbstractBlockRenderContextMixin",
+    "sodium.BlockRendererMixin",
+    "sodium.DefaultFluidRendererMixin",
+    "sodium.LightDataAccessMixin",
+    "sodium.SodiumWorldRendererMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
+  }
+}

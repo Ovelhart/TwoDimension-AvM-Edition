@@ -1,0 +1,46 @@
+name: Compilar mod
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "25"
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Compilar
+        id: compilar
+        run: bash ./gradlew build --stacktrace 2>&1 | tee build-log.txt
+        shell: bash
+
+      - name: Conferir mixins
+        if: always()
+        run: |
+          bash ./gradlew writeClasspath
+          python3 tools/check_mixins.py
+
+      - name: Mod pronto
+        if: always() && steps.compilar.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: mod-jar
+          path: build/libs/*.jar
+
+      - name: Relatorio (envie isto se algo falhar)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: relatorio
+          path: |
+            build-log.txt
+            build/mixin-report.txt

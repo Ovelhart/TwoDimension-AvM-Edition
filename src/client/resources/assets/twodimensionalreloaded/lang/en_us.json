@@ -1,0 +1,23 @@
+{
+    "key.category.twodimensionalreloaded.utility": "TwoDimension AvM Edition",
+    "key.twodimensionalreloaded.face_away": "Face Away",
+    "key.twodimensionalreloaded.enable_placement_guide": "Toggle Placement Guide",
+    "key.twodimensionalreloaded.precision_place_mode": "Precision Place Mode",
+    "key.twodimensionalreloaded.screen_peek": "Screen Peek",
+    "key.twodimensionalreloaded.cycle_style": "Cycle Visual Style",
+    "config.twodimensionalreloaded.visual": "2D Look",
+    "config.twodimensionalreloaded.style": "Background style",
+    "config.twodimensionalreloaded.style.landscape": "Landscape",
+    "config.twodimensionalreloaded.style.jungle": "Jungle",
+    "config.twodimensionalreloaded.style.swamp": "Swamp",
+    "config.twodimensionalreloaded.style.off": "Off",
+    "config.twodimensionalreloaded.lens_fov": "Lens FOV",
+    "config.twodimensionalreloaded.lens_fov.tooltip": "Lower looks flatter. 15 is the flattest, 70 is normal perspective.",
+    "config.twodimensionalreloaded.view_height": "Visible height (blocks)",
+    "config.twodimensionalreloaded.background_strength": "Background shading (%)",
+    "config.twodimensionalreloaded.flat_faces": "Flat front faces (front only)",
+    "config.twodimensionalreloaded.depth_fog": "Depth haze",
+    "config.twodimensionalreloaded.parallax": "2D parallax (%)",
+    "config.twodimensionalreloaded.parallax.tooltip": "Background layers slide against the playable layer as you move the mouse. 0 turns it off.",
+    "config.twodimensionalreloaded.lock_mob_facing": "Mobs face left/right only"
+}
